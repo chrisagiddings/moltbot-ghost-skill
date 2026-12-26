@@ -1,0 +1,30 @@
+# gitleaks' own rules, plus kinds of secret they were found to miss.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret key"
+regex = '''sb_secret_[A-Za-z0-9_\-]{16,}'''
+
+[[rules]]
+id = "supabase-legacy-service-role-key"
+description = "Older Supabase service_role key"
+regex = '''eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]*(?:c2VydmljZV9yb2xl|InNlcnZpY2Vfcm9sZSI)[A-Za-z0-9_\-]*\.[A-Za-z0-9_\-]{20,}'''
+
+[[rules]]
+id = "database-url-with-password"
+description = "Database address with a password in it"
+regex = '''(?i)(?:postgres|postgresql|mysql|mongodb)(?:\+[a-z]+)?://[^\s:/@]+:[^\s:/@]{6,}@[^\s/]+'''
+# Placeholders, and the local test database that Rails and CI use.
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = [
+  '''://[^\s:/@]+:(?:PASSWORD|YOURPASSWORD|changeme|<[^>]+>|\$\{?[A-Z_]+\}?)@''',
+  '''://postgres:postgres@localhost''',
+]
+
+[[rules]]
+id = "rails-secret-key-base"
+description = "Rails secret_key_base in plain text"
+regex = '''(?i)secret_key_base['"\s:=]+[a-f0-9]{64,}'''
