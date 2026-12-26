@@ -1,5 +1,9 @@
 # Ghost CMS Skill for Moltbot
 
+> **The Ghost CMS skill is retired.** It won't get new features, bug fixes or security updates, and anything described below as planned won't be built. The code stays here under the MIT license.
+>
+> If you stop using it, delete `~/.config/ghost/`, which holds your Admin API key, then remove the integration in Ghost Admin.
+
 Comprehensive Ghost CMS integration skill for [Moltbot](https://github.com/openclaw/openclaw) (formerly Clawdbot).
 
 ## ✨ Version 2.0 - Lexical Support
