@@ -1,0 +1,7 @@
+# Add the project's own packages here when it has some.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
